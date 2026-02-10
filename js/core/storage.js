@@ -19,7 +19,9 @@ const Storage = {
         RAINBOW_ORB_EQUIPPED: 'beat-runner-rainbow-orb-equipped',
         FALAFEL_BALL_OWNED: 'beat-runner-falafel-ball-owned',
         FALAFEL_BALL_EQUIPPED: 'beat-runner-falafel-ball-equipped',
-        EQUIPPED_SKIN: 'beat-runner-equipped-skin'
+        EQUIPPED_SKIN: 'beat-runner-equipped-skin',
+        MUSIC_VOLUME: 'beat-runner-music-volume',
+        MUSIC_TRACK: 'beat-runner-music-track'
     },
 
     // ========================================

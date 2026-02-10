@@ -196,16 +196,16 @@ function onVisibilityChange() {
         GameState.isPaused = true;
         pauseBtn.classList.add('is-paused');
         pauseBtn.textContent = '▶';
-        if (bgMusic && !bgMusic.paused) {
-            bgMusic.pause();
+        if (typeof MusicManager !== 'undefined') {
+            MusicManager.pause();
         }
     } else if (!document.hidden && GameState.isPaused) {
         GameState.isPaused = false;
         pauseBtn.classList.remove('is-paused');
         pauseBtn.textContent = 'Ⅱ';
         lastTime = performance.now();
-        if (bgMusic && GameState.isPlaying) {
-            bgMusic.play().catch(e => console.log('Audio play failed:', e));
+        if (typeof MusicManager !== 'undefined' && GameState.isPlaying) {
+            MusicManager.play();
         }
     }
 }

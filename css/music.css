@@ -1,0 +1,164 @@
+/* ========================================
+   MUSIC CONTROLLER - Neon-themed UI
+   ======================================== */
+
+.music-controller {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(5, 0, 16, 0.75);
+    border: 1px solid rgba(255, 0, 255, 0.35);
+    border-radius: 20px;
+    padding: 6px 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Full mode: show controls + volume, hide skip */
+.music-controller .music-btn-skip {
+    display: none;
+}
+
+/* Compact (gameplay) mode */
+.music-controller.compact {
+    padding: 4px 10px;
+    gap: 6px;
+}
+
+.music-controller.compact .music-controls,
+.music-controller.compact .music-volume-wrap {
+    display: none;
+}
+
+.music-controller.compact .music-btn-skip {
+    display: inline-flex;
+}
+
+/* Hidden mode */
+.music-controller.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+}
+
+/* Track name */
+.music-track-name {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 6px rgba(255, 0, 255, 0.4);
+    line-height: 1.2;
+}
+
+/* Buttons */
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    color: #00ffff;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 4px;
+    min-width: 28px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 50%;
+    transition: background 0.15s ease;
+    line-height: 1;
+}
+
+.music-btn:hover {
+    background: rgba(0, 255, 255, 0.12);
+}
+
+.music-btn:active {
+    background: rgba(0, 255, 255, 0.25);
+}
+
+/* Volume slider */
+.music-volume-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.music-volume-slider {
+    width: 55px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.music-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff00ff;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(255, 0, 255, 0.5);
+}
+
+.music-volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff00ff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(255, 0, 255, 0.5);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+/* Small phones in gameplay — hide entirely */
+@media (max-width: 380px) {
+    .music-controller.compact {
+        display: none;
+    }
+}
+
+/* Landscape phones — tighter layout */
+@media (max-height: 500px) and (orientation: landscape) {
+    .music-controller {
+        padding: 3px 8px;
+        top: 8px;
+        left: 8px;
+    }
+    .music-track-name {
+        max-width: 100px;
+        font-size: 11px;
+    }
+}
+
+/* Safe area insets (notched phones) */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .music-controller {
+        top: calc(16px + env(safe-area-inset-top));
+        left: calc(16px + env(safe-area-inset-left));
+    }
+}

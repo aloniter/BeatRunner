@@ -100,8 +100,9 @@ const ResultsScreenUI = {
         beatIndicator.style.display = 'none';
 
         // Pause music
-        if (bgMusic) {
-            bgMusic.pause();
+        if (typeof MusicManager !== 'undefined') {
+            MusicManager.pause();
+            MusicManager.setMode('hidden');
         }
 
         // Show results

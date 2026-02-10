@@ -96,9 +96,10 @@ function init() {
     setLoadProgress(80, 'Setting up audio...');
     setupAudio();
 
-    // Setup background music
-    bgMusic = document.getElementById('bg-music');
-    bgMusic.volume = 0.4; // Set volume to 40%
+    // Setup background music manager
+    if (typeof MusicManager !== 'undefined') {
+        MusicManager.init();
+    }
 
     // Setup controls
     setLoadProgress(90, 'Initializing controls...');

@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/store.css">
     <link rel="stylesheet" href="css/controls.css">
     <link rel="stylesheet" href="css/overlays.css">
+    <link rel="stylesheet" href="css/music.css">
 </head>
 <body>
     <canvas id="game-canvas"></canvas>
@@ -282,10 +283,8 @@
     <!-- Screen Flash -->
     <div id="screen-flash"></div>
 
-    <!-- Background Music -->
-    <audio id="bg-music" loop>
-        <source src="Lights on.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Background Music (managed by MusicManager) -->
+    <audio id="bg-music"></audio>
 
     <!-- Three.js Library -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
@@ -348,6 +347,7 @@
     <script defer src="js/managers/bonus-orb-manager.js"></script>
 
     <script defer src="js/audio.js"></script>
+    <script defer src="js/music-manager.js"></script>
     <script defer src="js/controls.js"></script>
     <script defer src="js/gameflow.js"></script>
     <script defer src="js/loop.js"></script>

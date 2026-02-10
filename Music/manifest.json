@@ -1,0 +1,35 @@
+{
+  "bpm": 128,
+  "tracks": [
+    {
+      "file": "Music/Lights on.mp3",
+      "name": "Lights On",
+      "size": 5135482
+    },
+    {
+      "file": "Music/Neon Checkpoint 128bpm.mp3",
+      "name": "Neon Checkpoint",
+      "size": 1556728
+    },
+    {
+      "file": "Music/blackbox-black-box-aventadormammu-132846.mp3",
+      "name": "Blackbox Black Box Aventadormammu",
+      "size": 6782641
+    },
+    {
+      "file": "Music/chathura01-high-energy-edmclub-remix-128-bpm-feel-457207.mp3",
+      "name": "High Energy Edmclub Remix Feel",
+      "size": 6825984
+    },
+    {
+      "file": "Music/djfunkypharmacist-pulse-check-128-german-techno-fusion-446794.mp3",
+      "name": "Djfunkypharmacist Pulse Check German Techno Fusion",
+      "size": 4821577
+    },
+    {
+      "file": "Music/space-techno-soundtrack-industrial-space-techno-128-bpm-raw-_-mechanical-4-473575.mp3",
+      "name": "Space Techno Soundtrack Industrial Space Techno Raw Mechanical",
+      "size": 11537664
+    }
+  ]
+}

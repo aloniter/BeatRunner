@@ -68,9 +68,9 @@ function startGame() {
     }
 
     // Start background music
-    if (bgMusic) {
-        bgMusic.currentTime = 0; // Start from beginning
-        bgMusic.play().catch(e => console.log('Audio play failed:', e));
+    if (typeof MusicManager !== 'undefined') {
+        MusicManager.restart();
+        MusicManager.setMode('gameplay');
     }
 
     lastTime = performance.now();
@@ -173,9 +173,9 @@ function startStage(stageId) {
     }
 
     // Start background music
-    if (bgMusic) {
-        bgMusic.currentTime = 0;
-        bgMusic.play().catch(e => console.log('Audio play failed:', e));
+    if (typeof MusicManager !== 'undefined') {
+        MusicManager.restart();
+        MusicManager.setMode('gameplay');
     }
 
     lastTime = performance.now();
@@ -267,8 +267,9 @@ function gameOver() {
     flashScreen(0.4, '#ff0066');
 
     // Pause background music
-    if (bgMusic) {
-        bgMusic.pause();
+    if (typeof MusicManager !== 'undefined') {
+        MusicManager.pause();
+        MusicManager.setMode('hidden');
     }
 
     // Calculate final score
@@ -397,8 +398,9 @@ function goToMainMenu() {
     PlayerController.reset();
 
     // Pause background music
-    if (bgMusic) {
-        bgMusic.pause();
+    if (typeof MusicManager !== 'undefined') {
+        MusicManager.pause();
+        MusicManager.setMode('menu');
     }
 
     // Hide game over and show start screen with transition
@@ -416,11 +418,11 @@ function togglePause() {
     pauseBtn.classList.toggle('is-paused', GameState.isPaused);
     pauseBtn.textContent = GameState.isPaused ? '▶' : 'Ⅱ';
 
-    if (bgMusic) {
+    if (typeof MusicManager !== 'undefined') {
         if (GameState.isPaused) {
-            bgMusic.pause();
+            MusicManager.pause();
         } else {
-            bgMusic.play().catch(e => console.log('Audio play failed:', e));
+            MusicManager.play();
         }
     }
 

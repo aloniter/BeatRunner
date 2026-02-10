@@ -28,7 +28,7 @@ let particleSystem;
 let animationFrameId;
 let lastTime = 0;
 let audioContext, gainNode;
-let bgMusic;
+// bgMusic removed — now managed by MusicManager
 let magnetAura;
 let magnetTimeoutId;
 let shieldAura;
