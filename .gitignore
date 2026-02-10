@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build files
+build-postprocessing.js
+rollup.config.js
+
+# Testing
+test-week1.js
+tests/
+playwright.config.js
+playwright-report/
+test-results/
+
+# Documentation (allow README and docs/)
+*.md
+!README.md
+!docs/**/*.md
+
+# System files
+.DS_Store
+.claude/
+
+# Package manager
+package-lock.json
