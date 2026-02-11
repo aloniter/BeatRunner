@@ -21,6 +21,9 @@ const MusicManager = {
     crossfadeTimer: null,
     CROSSFADE_MS: 150,
 
+    // Sync callback — called with performance.now() timestamp when a new track starts playing
+    onSyncCallback: null,
+
     // UI
     ui: null,
 
@@ -105,13 +108,14 @@ const MusicManager = {
     // PLAYBACK CONTROLS
     // ========================================
     play() {
-        if (!this.activeAudio) return;
-        if (!this.ready) { this.pendingPlay = true; return; }
-        if (this.tracks.length === 0) return;
+        if (!this.activeAudio) return Promise.resolve();
+        if (!this.ready) { this.pendingPlay = true; return Promise.resolve(); }
+        if (this.tracks.length === 0) return Promise.resolve();
         this.activeAudio.volume = this.volume;
-        this.activeAudio.play().catch(e => console.log('Music play:', e));
+        const p = this.activeAudio.play().catch(e => console.log('Music play:', e));
         this.isPlaying = true;
         this.updateUI();
+        return p || Promise.resolve();
     },
 
     pause() {
@@ -122,14 +126,15 @@ const MusicManager = {
     },
 
     restart() {
-        if (!this.activeAudio) return;
-        if (!this.ready) { this.pendingPlay = true; return; }
-        if (this.tracks.length === 0) return;
+        if (!this.activeAudio) return Promise.resolve();
+        if (!this.ready) { this.pendingPlay = true; return Promise.resolve(); }
+        if (this.tracks.length === 0) return Promise.resolve();
         this.activeAudio.currentTime = 0;
         this.activeAudio.volume = this.volume;
-        this.activeAudio.play().catch(e => console.log('Music play:', e));
+        const p = this.activeAudio.play().catch(e => console.log('Music play:', e));
         this.isPlaying = true;
         this.updateUI();
+        return p || Promise.resolve();
     },
 
     next() {
@@ -192,7 +197,14 @@ const MusicManager = {
         const startVol = fromAudio.volume;
 
         toAudio.volume = 0;
-        toAudio.play().catch(e => console.log('Crossfade play:', e));
+        const playPromise = toAudio.play().catch(e => console.log('Crossfade play:', e));
+
+        // Notify when new track actually starts outputting audio
+        if (playPromise && this.onSyncCallback) {
+            playPromise.then(() => {
+                if (this.onSyncCallback) this.onSyncCallback(performance.now());
+            });
+        }
 
         this.crossfadeTimer = setInterval(() => {
             step++;
@@ -243,6 +255,11 @@ const MusicManager = {
     getCurrentTrackName() {
         if (this.tracks.length === 0) return 'No Music';
         return this.tracks[this.currentIndex]?.name || 'Unknown';
+    },
+
+    getAudioTime() {
+        if (!this.activeAudio || !this.isPlaying) return -1;
+        return this.activeAudio.currentTime;
     },
 
     // ========================================

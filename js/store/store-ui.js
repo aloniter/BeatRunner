@@ -38,8 +38,8 @@ function refreshStoreUI() {
         const equipped = GameState[equippedKey];
         status.textContent = equipped ? 'Equipped' : 'Owned';
         price.textContent = equipped ? 'Equipped' : 'Owned';
-        actionBtn.disabled = equipped;
-        actionBtn.textContent = equipped ? 'Equipped' : 'Equip';
+        actionBtn.disabled = false;
+        actionBtn.textContent = equipped ? 'Unequip' : 'Equip';
     });
 }
 

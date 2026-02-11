@@ -8,6 +8,10 @@ const BeatManager = {
     currentElapsed: 0,     // Track elapsed for timing queries
     spawnFlag: false,      // Set true on beats that should trigger obstacle spawn
 
+    // Audio-game sync constants
+    DRIFT_CHECK_BEATS: 16,   // Check drift every 16 beats (~7.5s at 128 BPM)
+    MAX_DRIFT_MS: 30,        // Correct if drift exceeds 30ms
+
     update(elapsed) {
         this.currentElapsed = elapsed;
         this.spawnFlag = false;
@@ -18,6 +22,11 @@ const BeatManager = {
             this.onBeat();
             this.lastBeatTime = elapsed;
             this.beatCount++;
+
+            // Periodic drift correction against audio playback
+            if (this.beatCount > 0 && this.beatCount % this.DRIFT_CHECK_BEATS === 0) {
+                this._checkDrift();
+            }
         }
 
         // Calculate beat phase (0-1)
@@ -240,6 +249,55 @@ const BeatManager = {
         setTimeout(() => {
             camera.position.y = 6;
         }, 40);
+    },
+
+    // ========================================
+    // AUDIO-GAME SYNC
+    // ========================================
+
+    /**
+     * Align beat timing to when audio actually started playing.
+     * Called from gameflow when audio.play() promise resolves.
+     * Safe because first beat fires at ~469ms, but this runs at ~50-100ms.
+     * @param {number} audioStartTimestamp - performance.now() when audio began
+     */
+    syncToAudioStart(audioStartTimestamp) {
+        GameState.gameStartTime = audioStartTimestamp;
+        this.lastBeatTime = 0;
+        this.beatCount = 0;
+        this.currentElapsed = 0;
+    },
+
+    /**
+     * Realign beat phase when a track switch occurs during gameplay.
+     * Since all tracks are 128 BPM, snaps gameStartTime so that the
+     * current moment falls on a beat boundary (matching new track's t=0).
+     * @param {number} trackSwitchTimestamp - performance.now() when new track starts
+     */
+    syncToTrackSwitch(trackSwitchTimestamp) {
+        const beatInterval = CONFIG.BEAT_INTERVAL;
+        const elapsed = (trackSwitchTimestamp - GameState.gameStartTime) / 1000;
+
+        // Snap gameStartTime so trackSwitchTimestamp falls on a beat boundary
+        const beatsSoFar = Math.round(elapsed / beatInterval);
+        GameState.gameStartTime = trackSwitchTimestamp - (beatsSoFar * beatInterval * 1000);
+        this.lastBeatTime = beatsSoFar * beatInterval;
+    },
+
+    /**
+     * Lightweight drift correction — compares expected audio position
+     * vs actual audio.currentTime and adjusts if drift exceeds threshold.
+     */
+    _checkDrift() {
+        if (typeof MusicManager === 'undefined' || !MusicManager.isPlaying) return;
+        const audioTime = MusicManager.getAudioTime();
+        if (audioTime < 0) return;
+
+        const drift = audioTime - this.currentElapsed;
+        if (Math.abs(drift) > this.MAX_DRIFT_MS / 1000) {
+            GameState.gameStartTime -= drift * 1000;
+            if (DEBUG) console.log('BeatManager: drift corrected ' + (drift * 1000).toFixed(1) + 'ms');
+        }
     },
 
     reset() {

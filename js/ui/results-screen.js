@@ -99,8 +99,9 @@ const ResultsScreenUI = {
         pauseBtn.style.display = 'none';
         beatIndicator.style.display = 'none';
 
-        // Pause music
+        // Pause music and clear sync callback
         if (typeof MusicManager !== 'undefined') {
+            MusicManager.onSyncCallback = null;
             MusicManager.pause();
             MusicManager.setMode('hidden');
         }

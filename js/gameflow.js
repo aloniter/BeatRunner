@@ -67,10 +67,26 @@ function startGame() {
         mobileControls.style.display = 'flex';
     }
 
-    // Start background music
+    // Start background music with beat sync
     if (typeof MusicManager !== 'undefined') {
-        MusicManager.restart();
+        const playPromise = MusicManager.restart();
         MusicManager.setMode('gameplay');
+
+        // Sync beat timing to actual audio start
+        if (playPromise && playPromise.then) {
+            playPromise.then(() => {
+                if (GameState.isPlaying) {
+                    BeatManager.syncToAudioStart(performance.now());
+                }
+            });
+        }
+
+        // Sync on track switches during gameplay
+        MusicManager.onSyncCallback = function(timestamp) {
+            if (GameState.isPlaying && !GameState.isPaused) {
+                BeatManager.syncToTrackSwitch(timestamp);
+            }
+        };
     }
 
     lastTime = performance.now();
@@ -172,10 +188,26 @@ function startStage(stageId) {
         mobileControls.style.display = 'flex';
     }
 
-    // Start background music
+    // Start background music with beat sync
     if (typeof MusicManager !== 'undefined') {
-        MusicManager.restart();
+        const playPromise = MusicManager.restart();
         MusicManager.setMode('gameplay');
+
+        // Sync beat timing to actual audio start
+        if (playPromise && playPromise.then) {
+            playPromise.then(() => {
+                if (GameState.isPlaying) {
+                    BeatManager.syncToAudioStart(performance.now());
+                }
+            });
+        }
+
+        // Sync on track switches during gameplay
+        MusicManager.onSyncCallback = function(timestamp) {
+            if (GameState.isPlaying && !GameState.isPaused) {
+                BeatManager.syncToTrackSwitch(timestamp);
+            }
+        };
     }
 
     lastTime = performance.now();
@@ -266,8 +298,9 @@ function gameOver() {
     playGameOverSound();
     flashScreen(0.4, '#ff0066');
 
-    // Pause background music
+    // Pause background music and clear sync callback
     if (typeof MusicManager !== 'undefined') {
+        MusicManager.onSyncCallback = null;
         MusicManager.pause();
         MusicManager.setMode('hidden');
     }
@@ -397,8 +430,9 @@ function goToMainMenu() {
     // Reset player
     PlayerController.reset();
 
-    // Pause background music
+    // Pause background music and clear sync callback
     if (typeof MusicManager !== 'undefined') {
+        MusicManager.onSyncCallback = null;
         MusicManager.pause();
         MusicManager.setMode('menu');
     }
